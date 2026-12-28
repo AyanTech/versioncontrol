@@ -1,5 +1,6 @@
 package ir.ayantech.versioncontrol.domain.usecase
 
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import io.mockk.coEvery
 import io.mockk.mockk
 import ir.ayantech.versioncontrol.data.remote.dto.EndpointDto
@@ -41,7 +42,8 @@ class GetApplicationColocationConfigUseCaseTest {
                     applicationOrigin = "test-origin",
                     applicationVersion = "1.0.0",
                     iranBaseUrl = iranBaseUrl,
-                    internationalBaseUrl = internationalBaseUrl
+                    internationalBaseUrl = internationalBaseUrl,
+                    colocationPriority = ColocationLane.IRAN
                 )
             } returns Result.success(response)
 
@@ -52,7 +54,8 @@ class GetApplicationColocationConfigUseCaseTest {
                 applicationVersion = "1.0.0",
                 iranBaseUrl = iranBaseUrl,
                 internationalBaseUrl = internationalBaseUrl,
-                applicationOrigin = "test-origin"
+                applicationOrigin = "test-origin",
+                colocationPriority = ColocationLane.IRAN
             )
 
             // Assert
@@ -82,7 +85,8 @@ class GetApplicationColocationConfigUseCaseTest {
                 applicationOrigin = "testOrigin",
                 applicationVersion = "1.0.0",
                 iranBaseUrl = customIran,
-                internationalBaseUrl = customIntl
+                internationalBaseUrl = customIntl,
+                colocationPriority = ColocationLane.IRAN
             )
         } returns Result.success(response)
 
@@ -93,7 +97,8 @@ class GetApplicationColocationConfigUseCaseTest {
             applicationVersion = "1.0.0",
             iranBaseUrl = customIran,
             internationalBaseUrl = customIntl,
-            applicationOrigin = "testOrigin"
+            applicationOrigin = "testOrigin",
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -116,7 +121,8 @@ class GetApplicationColocationConfigUseCaseTest {
                 applicationOrigin = "testOrigin",
                 applicationVersion = "1.0.0",
                 iranBaseUrl = iranBaseUrl,
-                internationalBaseUrl = internationalBaseUrl
+                internationalBaseUrl = internationalBaseUrl,
+                colocationPriority = ColocationLane.IRAN
             )
         } returns Result.success(response)
 
@@ -127,7 +133,8 @@ class GetApplicationColocationConfigUseCaseTest {
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
             internationalBaseUrl = internationalBaseUrl,
-            applicationOrigin = "testOrigin"
+            applicationOrigin = "testOrigin",
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -149,7 +156,8 @@ class GetApplicationColocationConfigUseCaseTest {
                 applicationOrigin = "testOrigin",
                 applicationVersion = "1.0.0",
                 iranBaseUrl = iranBaseUrl,
-                internationalBaseUrl = internationalBaseUrl
+                internationalBaseUrl = internationalBaseUrl,
+                colocationPriority = ColocationLane.IRAN
             )
         } returns Result.success(response)
 
@@ -160,7 +168,8 @@ class GetApplicationColocationConfigUseCaseTest {
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
             internationalBaseUrl = internationalBaseUrl,
-            applicationOrigin = "testOrigin"
+            applicationOrigin = "testOrigin",
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -179,7 +188,8 @@ class GetApplicationColocationConfigUseCaseTest {
                 applicationOrigin = "testOrigin",
                 applicationVersion = "1.0.0",
                 iranBaseUrl = iranBaseUrl,
-                internationalBaseUrl = internationalBaseUrl
+                internationalBaseUrl = internationalBaseUrl,
+                colocationPriority = ColocationLane.IRAN
             )
         } returns Result.failure(exception)
 
@@ -190,7 +200,8 @@ class GetApplicationColocationConfigUseCaseTest {
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
             internationalBaseUrl = internationalBaseUrl,
-            applicationOrigin = "testOrigin"
+            applicationOrigin = "testOrigin",
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert

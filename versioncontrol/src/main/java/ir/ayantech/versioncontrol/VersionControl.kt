@@ -5,6 +5,7 @@ import ir.ayantech.versioncontrol.data.downloader.HttpApkDownloader
 import ir.ayantech.versioncontrol.data.remote.VersionControlRemoteDataSource
 import ir.ayantech.versioncontrol.data.remote.VersionControlRemoteDataSourceImpl
 import ir.ayantech.versioncontrol.data.repository.VersionControlRepositoryImpl
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import ir.ayantech.versioncontrol.domain.model.ColocationConfigResult
 import ir.ayantech.versioncontrol.domain.model.DownloadState
 import ir.ayantech.versioncontrol.domain.model.UpdateInfo
@@ -54,7 +55,8 @@ class VersionControl internal constructor(
         applicationVersion: String,
         iranBaseUrl: String,
         internationalBaseUrl: String,
-        applicationOrigin: String
+        applicationOrigin: String,
+        colocationPriority: ColocationLane
     ): Result<ColocationConfigResult> {
         return getApplicationColocationConfigUseCase(
             applicationName = applicationName,
@@ -62,12 +64,14 @@ class VersionControl internal constructor(
             applicationOrigin = applicationOrigin,
             applicationVersion = applicationVersion,
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = colocationPriority
         )
     }
 
     suspend fun getApplicationColocationConfig(
-        config: VersionControlConfig
+        config: VersionControlConfig,
+        colocationPriority: ColocationLane
     ): Result<ColocationConfigResult> {
         val iranBaseUrl = config.iranBaseUrl
             ?.takeIf { it.isNotBlank() }
@@ -85,7 +89,8 @@ class VersionControl internal constructor(
             applicationOrigin = config.applicationOrigin.orEmpty(),
             applicationVersion = config.applicationVersion.orEmpty(),
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = colocationPriority
         )
     }
 

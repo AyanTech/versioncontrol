@@ -1,5 +1,6 @@
 package ir.ayantech.versioncontrol.domain.repository
 
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import ir.ayantech.versioncontrol.data.remote.dto.CheckVersionInputDto
 import ir.ayantech.versioncontrol.data.remote.dto.CheckVersionResponseDto
 import ir.ayantech.versioncontrol.data.remote.dto.GetApplicationColocationConfigResponseDto
@@ -28,5 +29,6 @@ interface VersionControlRepository {
         applicationVersion: String,
         iranBaseUrl: String,
         internationalBaseUrl: String,
+        colocationPriority: ColocationLane,
     ): Result<GetApplicationColocationConfigResponseDto>
 }

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.ayantech"
-version = "0.6.3"
+version = "1.0.0"
 
 android {
     namespace = "ir.ayantech.versioncontrol"
@@ -45,7 +45,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.ayantech"
             artifactId = "versioncontrol"
-            version = "1.1.0"
+            version = project.version.toString()
 
             afterEvaluate {
                 from(components["release"])
