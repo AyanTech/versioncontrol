@@ -1,5 +1,6 @@
 package ir.ayantech.versioncontrol.data.repository
 
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import app.cash.turbine.test
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -131,7 +132,7 @@ class VersionControlRepositoryImplTest {
                 baseUrl = iranBaseUrl,
                 request = match {
                     it.parameters?.colocationType == "Iran1" &&
-                        it.parameters?.applicationOrigin == applicationOrigin
+                        it.parameters.applicationOrigin == applicationOrigin
                 }
             )
         } returns responseDto
@@ -143,7 +144,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -185,7 +187,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = customIranUrl,
-            internationalBaseUrl = customIntlUrl
+            internationalBaseUrl = customIntlUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -239,7 +242,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -309,7 +313,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -346,7 +351,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -378,7 +384,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
@@ -394,7 +401,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin = applicationOrigin,
             applicationVersion = "1.0.0",
             iranBaseUrl = " ",
-            internationalBaseUrl = internationalBaseUrl
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = ColocationLane.IRAN
         )
 
         assertTrue(result.isFailure)
@@ -415,7 +423,8 @@ class VersionControlRepositoryImplTest {
             applicationOrigin,
             "1.0.0",
             iranBaseUrl,
-            ""
+            "",
+            colocationPriority = ColocationLane.IRAN
         )
 
         assertTrue(result.isFailure)

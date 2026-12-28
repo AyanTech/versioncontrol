@@ -7,6 +7,7 @@ import ir.ayantech.versioncontrol.data.remote.dto.EndpointDto
 import ir.ayantech.versioncontrol.data.remote.dto.GetApplicationColocationConfigParametersDto
 import ir.ayantech.versioncontrol.data.remote.dto.GetApplicationColocationConfigResponseDto
 import ir.ayantech.versioncontrol.data.remote.dto.VCStatusDto
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import ir.ayantech.versioncontrol.domain.repository.VersionControlRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -34,7 +35,7 @@ class VersionControlColocationConfigTest {
     @Test
     fun `direct API forwards application origin and custom base URLs`() = runTest {
         // Arrange
-        stubRepository("direct-origin")
+        stubRepository("direct-origin", ColocationLane.IRAN)
 
         // Act
         val result = versionControl.getApplicationColocationConfig(
@@ -42,19 +43,20 @@ class VersionControlColocationConfigTest {
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
             internationalBaseUrl = internationalBaseUrl,
-            applicationOrigin = "direct-origin"
+            applicationOrigin = "direct-origin",
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
         assertTrue(result.isSuccess)
         assertEquals("https://vc.example.com/", result.getOrThrow().versionControlBaseUrl)
-        verifyRepositoryCall("direct-origin")
+        verifyRepositoryCall("direct-origin", ColocationLane.IRAN)
     }
 
     @Test
     fun `config API forwards application origin and custom base URLs`() = runTest {
         // Arrange
-        stubRepository("config-origin")
+        stubRepository("config-origin", ColocationLane.IRAN)
         val config = VersionControlConfig(
             baseUrl = "https://unused.example.com/",
             applicationName = "testApp",
@@ -65,18 +67,18 @@ class VersionControlColocationConfigTest {
         )
 
         // Act
-        val result = versionControl.getApplicationColocationConfig(config)
+        val result = versionControl.getApplicationColocationConfig(config, ColocationLane.IRAN)
 
         // Assert
         assertTrue(result.isSuccess)
         assertEquals("https://vc.example.com/", result.getOrThrow().versionControlBaseUrl)
-        verifyRepositoryCall("config-origin")
+        verifyRepositoryCall("config-origin", ColocationLane.IRAN)
     }
 
     @Test
     fun `direct API forwards an empty origin`() = runTest {
         // Arrange
-        stubRepository("")
+        stubRepository("", ColocationLane.IRAN)
 
         // Act
         val result = versionControl.getApplicationColocationConfig(
@@ -85,18 +87,19 @@ class VersionControlColocationConfigTest {
             applicationVersion = "1.0.0",
             iranBaseUrl = iranBaseUrl,
             internationalBaseUrl = internationalBaseUrl,
-            applicationOrigin = ""
+            applicationOrigin = "",
+            colocationPriority = ColocationLane.IRAN
         )
 
         // Assert
         assertTrue(result.isSuccess)
-        verifyRepositoryCall("")
+        verifyRepositoryCall("", ColocationLane.IRAN)
     }
 
     @Test
     fun `config API retains empty origin when omitted`() = runTest {
         // Arrange
-        stubRepository("")
+        stubRepository("", ColocationLane.IRAN)
         val config = VersionControlConfig(
             baseUrl = "https://unused.example.com/",
             applicationName = "testApp",
@@ -106,25 +109,66 @@ class VersionControlColocationConfigTest {
         )
 
         // Act
-        val result = versionControl.getApplicationColocationConfig(config)
+        val result = versionControl.getApplicationColocationConfig(config, ColocationLane.IRAN)
 
         // Assert
         assertTrue(result.isSuccess)
-        verifyRepositoryCall("")
+        verifyRepositoryCall("", ColocationLane.IRAN)
     }
 
-    private fun stubRepository(applicationOrigin: String) {
+    @Test
+    fun `direct API forwards international priority through use case`() = runTest {
+        // Arrange
+        stubRepository("myket", ColocationLane.INTERNATIONAL)
+
+        // Act
+        val result = versionControl.getApplicationColocationConfig(
+            applicationName = "testApp",
+            applicationVersion = "1.0.0",
+            iranBaseUrl = iranBaseUrl,
+            internationalBaseUrl = internationalBaseUrl,
+            applicationOrigin = "myket",
+            colocationPriority = ColocationLane.INTERNATIONAL
+        )
+
+        // Assert
+        assertEquals("https://vc.example.com/", result.getOrThrow().versionControlBaseUrl)
+        verifyRepositoryCall("myket", ColocationLane.INTERNATIONAL)
+    }
+
+    @Test
+    fun `config API forwards international priority through use case`() = runTest {
+        // Arrange
+        stubRepository("playstore", ColocationLane.INTERNATIONAL)
+        val config = VersionControlConfig(
+            baseUrl = "https://unused.example.com/",
+            applicationName = "testApp",
+            applicationVersion = "1.0.0",
+            iranBaseUrl = iranBaseUrl,
+            internationalBaseUrl = internationalBaseUrl,
+            applicationOrigin = "playstore"
+        )
+
+        // Act
+        val result = versionControl.getApplicationColocationConfig(config, ColocationLane.INTERNATIONAL)
+
+        // Assert
+        assertEquals("https://vc.example.com/", result.getOrThrow().versionControlBaseUrl)
+        verifyRepositoryCall("playstore", ColocationLane.INTERNATIONAL)
+    }
+
+    private fun stubRepository(applicationOrigin: String, priority: ColocationLane) {
         coEvery {
             repository.getApplicationColocationConfig(
-                "testApp", "android", applicationOrigin, "1.0.0", iranBaseUrl, internationalBaseUrl
+                "testApp", "android", applicationOrigin, "1.0.0", iranBaseUrl, internationalBaseUrl, priority
             )
         } returns Result.success(response)
     }
 
-    private fun verifyRepositoryCall(applicationOrigin: String) {
+    private fun verifyRepositoryCall(applicationOrigin: String, priority: ColocationLane) {
         coVerify(exactly = 1) {
             repository.getApplicationColocationConfig(
-                "testApp", "android", applicationOrigin, "1.0.0", iranBaseUrl, internationalBaseUrl
+                "testApp", "android", applicationOrigin, "1.0.0", iranBaseUrl, internationalBaseUrl, priority
             )
         }
     }
