@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.widget.Toast
 import androidx.core.app.ShareCompat
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import ir.ayantech.versioncontrol.domain.model.ColocationConfigResult
 import ir.ayantech.versioncontrol.domain.model.VersionCheckResult
 import ir.ayantech.versioncontrol.model.ExtraInfoModel
@@ -35,7 +36,10 @@ class VersionControlCore private constructor(
         private var instance: VersionControlCore? = null
 
         @JvmStatic
-        fun getInstance(baseUrl: String, coroutineScope: CoroutineScope): VersionControlCore {
+        fun getInstance(
+            baseUrl: String,
+            coroutineScope: CoroutineScope
+        ): VersionControlCore {
             require(baseUrl.isNotBlank()) { "Base URL must be provided by the application." }
             return (instance ?: synchronized(this) {
                 instance ?: VersionControlCore(baseUrl, coroutineScope).also { instance = it }
@@ -133,7 +137,8 @@ class VersionControlCore private constructor(
     suspend fun getApplicationColocationConfig(
         context: Context,
         iranBaseUrl: String? = this.iranBaseUrl,
-        internationalBaseUrl: String? = this.internationalBaseUrl
+        internationalBaseUrl: String? = this.internationalBaseUrl,
+        colocationPriority: ColocationLane
     ): Result<ColocationConfigResult> {
         initializeProperties(context)
         val versionControl = VersionControl.create(context)
@@ -158,7 +163,8 @@ class VersionControlCore private constructor(
             applicationOrigin = appOrigin,
             applicationVersion = appVersion,
             iranBaseUrl = resolvedIranBaseUrl,
-            internationalBaseUrl = resolvedInternationalBaseUrl
+            internationalBaseUrl = resolvedInternationalBaseUrl,
+            colocationPriority = colocationPriority
         )
 
         result.fold(
@@ -176,12 +182,14 @@ class VersionControlCore private constructor(
 
     fun getApplicationColocationConfig(
         context: Context,
+        colocationPriority: ColocationLane,
         callback: (Result<ColocationConfigResult>) -> Unit
     ) {
         getApplicationColocationConfig(
             context = context,
-            iranBaseUrl = this.iranBaseUrl,
-            internationalBaseUrl = this.internationalBaseUrl,
+            iranBaseUrl = iranBaseUrl,
+            internationalBaseUrl = internationalBaseUrl,
+            colocationPriority = colocationPriority,
             callback = callback
         )
     }
@@ -190,10 +198,16 @@ class VersionControlCore private constructor(
         context: Context,
         iranBaseUrl: String?,
         internationalBaseUrl: String?,
+        colocationPriority: ColocationLane,
         callback: (Result<ColocationConfigResult>) -> Unit
     ) {
         coroutineScope.launch {
-            val result = getApplicationColocationConfig(context, iranBaseUrl, internationalBaseUrl)
+            val result = getApplicationColocationConfig(
+                context = context,
+                iranBaseUrl = iranBaseUrl,
+                internationalBaseUrl = internationalBaseUrl,
+                colocationPriority = colocationPriority
+            )
             callback(result)
         }
     }

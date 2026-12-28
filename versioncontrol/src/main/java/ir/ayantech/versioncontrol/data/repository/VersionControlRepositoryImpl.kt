@@ -58,6 +58,7 @@ class VersionControlRepositoryImpl(
         applicationVersion: String,
         iranBaseUrl: String,
         internationalBaseUrl: String,
+        colocationPriority: ColocationLane,
     ): Result<GetApplicationColocationConfigResponseDto> = withContext(ioDispatcher) {
         if (iranBaseUrl.isBlank()) {
             return@withContext Result.failure(
@@ -70,28 +71,27 @@ class VersionControlRepositoryImpl(
             )
         }
 
-        val iranResult = requestColocationConfig(
-            applicationName = applicationName,
-            applicationType = applicationType,
-            applicationOrigin = applicationOrigin,
-            applicationVersion = applicationVersion,
-            lane = ColocationLane.IRAN,
-            baseUrl = iranBaseUrl
-        )
-        val iranResponse = iranResult.getOrNull()
-        if (iranResponse?.status?.isResponseSuccessful() == true) {
-            return@withContext Result.success(iranResponse)
+        val fallbackLane = when (colocationPriority) {
+            ColocationLane.IRAN -> ColocationLane.INTERNATIONAL
+            ColocationLane.INTERNATIONAL -> ColocationLane.IRAN
         }
-
-        val internationalResult = requestColocationConfig(
+        suspend fun request(lane: ColocationLane) = requestColocationConfig(
             applicationName = applicationName,
             applicationType = applicationType,
             applicationOrigin = applicationOrigin,
             applicationVersion = applicationVersion,
-            lane = ColocationLane.INTERNATIONAL,
-            baseUrl = internationalBaseUrl
+            lane = lane,
+            baseUrl = when (lane) {
+                ColocationLane.IRAN -> iranBaseUrl
+                ColocationLane.INTERNATIONAL -> internationalBaseUrl
+            }
         )
-        return@withContext internationalResult
+
+        val preferredResult = request(colocationPriority)
+        if (preferredResult.isSuccess) {
+            return@withContext preferredResult
+        }
+        request(fallbackLane)
     }
 
     private suspend fun requestColocationConfig(

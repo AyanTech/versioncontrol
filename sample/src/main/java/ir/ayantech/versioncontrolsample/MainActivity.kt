@@ -1,5 +1,6 @@
 package ir.ayantech.versioncontrolsample
 
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
@@ -144,7 +145,7 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                 .setApplicationName(applicationName)
                 .setApplicationType(getApplicationType())
                 .setApplicationVersion(appVersion)
-                .getApplicationColocationConfig(this@MainActivity)
+                .getApplicationColocationConfig(this@MainActivity, colocationPriority = ColocationLane.IRAN)
 
             result.fold(
                 onSuccess = { colocationResult ->

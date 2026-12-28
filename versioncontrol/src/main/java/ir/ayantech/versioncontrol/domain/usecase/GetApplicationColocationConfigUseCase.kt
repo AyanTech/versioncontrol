@@ -1,6 +1,7 @@
 package ir.ayantech.versioncontrol.domain.usecase
 
 import ir.ayantech.versioncontrol.VersionControlConfig
+import ir.ayantech.versioncontrol.domain.model.ColocationLane
 import ir.ayantech.versioncontrol.domain.model.ColocationConfigResult
 
 interface GetApplicationColocationConfigUseCase {
@@ -11,5 +12,6 @@ interface GetApplicationColocationConfigUseCase {
         iranBaseUrl: String,
         internationalBaseUrl: String,
         applicationOrigin: String,
+        colocationPriority: ColocationLane,
     ): Result<ColocationConfigResult>
 }
