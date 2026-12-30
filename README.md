@@ -112,7 +112,7 @@ For each invocation:
    Server errors preserve the server description when available; missing addresses
    produce `IllegalStateException("Empty endpoint list from lane <lane>")`.
 
-A usable endpoint has a nonblank name and URL (`Url`, or `URL` as a fallback).
+A usable endpoint has a nonblank name and URL (`Name` and `BaseUrl` in the response).
 Invalid entries are filtered; a mixed list returns its usable entries. Coroutine
 cancellation propagates immediately and does not trigger a fallback.
 

@@ -122,7 +122,7 @@ class VersionControlRepositoryImplTest {
         val responseDto = GetApplicationColocationConfigResponseDto(
             parameters = GetApplicationColocationConfigParametersDto(
                 endpointList = listOf(
-                    EndpointDto(name = "VersionControl", url = "https://iran.example.com/vc/")
+                    EndpointDto(name = "VersionControl", baseUrl = "https://iran.example.com/vc/")
                 )
             ),
             status = VCStatusDto("G00000", "Success")
@@ -168,7 +168,7 @@ class VersionControlRepositoryImplTest {
         val responseDto = GetApplicationColocationConfigResponseDto(
             parameters = GetApplicationColocationConfigParametersDto(
                 endpointList = listOf(
-                    EndpointDto(name = "VersionControl", url = customIranUrl)
+                    EndpointDto(name = "VersionControl", baseUrl = customIranUrl)
                 )
             ),
             status = VCStatusDto("G00000", "Success")
@@ -220,7 +220,7 @@ class VersionControlRepositoryImplTest {
         val intlResponseDto = GetApplicationColocationConfigResponseDto(
             parameters = GetApplicationColocationConfigParametersDto(
                 endpointList = listOf(
-                    EndpointDto(name = "VersionControl", url = "https://example.com/xyz/")
+                    EndpointDto(name = "VersionControl", baseUrl = "https://example.com/xyz/")
                 )
             ),
             status = VCStatusDto("G00000", "Success")
@@ -293,7 +293,7 @@ class VersionControlRepositoryImplTest {
         val responseDtoInt = GetApplicationColocationConfigResponseDto(
             parameters = GetApplicationColocationConfigParametersDto(
                 endpointList = listOf(
-                    EndpointDto(name = "VersionControl", url = "https://international.example.com/vc/")
+                    EndpointDto(name = "VersionControl", baseUrl = "https://international.example.com/vc/")
                 )
             ),
             status = VCStatusDto("G00000", "Success")

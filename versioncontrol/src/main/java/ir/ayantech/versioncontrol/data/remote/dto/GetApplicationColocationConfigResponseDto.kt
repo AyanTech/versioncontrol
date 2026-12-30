@@ -5,14 +5,9 @@ import com.google.gson.annotations.SerializedName
 data class EndpointDto(
     @SerializedName("Name")
     val name: String? = null,
-    @SerializedName("Url")
-    val url: String? = null,
-    @SerializedName("URL")
-    val upperUrl: String? = null
-) {
-    val effectiveUrl: String?
-        get() = url?.takeIf { it.isNotBlank() } ?: upperUrl?.takeIf { it.isNotBlank() }
-}
+    @SerializedName("BaseUrl")
+    val baseUrl: String? = null
+)
 
 data class GetApplicationColocationConfigParametersDto(
     @SerializedName("EndpointList")

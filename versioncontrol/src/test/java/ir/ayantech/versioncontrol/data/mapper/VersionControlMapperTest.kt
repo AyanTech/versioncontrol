@@ -113,10 +113,10 @@ class VersionControlMapperTest {
         val dto = GetApplicationColocationConfigResponseDto(
             parameters = GetApplicationColocationConfigParametersDto(
                 endpointList = listOf(
-                    EndpointDto(name = "VersionControl", url = "https://example.com/xyz/"),
-                    EndpointDto(name = "CoreApi", upperUrl = "https://example.com/xyz/"),
-                    EndpointDto(name = "", url = "https://example.com/empty"),
-                    EndpointDto(name = "Invalid", url = null)
+                    EndpointDto(name = "VersionControl", baseUrl = "https://example.com/xyz/"),
+                    EndpointDto(name = "CoreApi", baseUrl = "https://example.com/xyz/"),
+                    EndpointDto(name = "", baseUrl = "https://example.com/empty"),
+                    EndpointDto(name = "Invalid", baseUrl = null)
                 )
             )
         )

@@ -25,7 +25,7 @@ class VersionControlColocationConfigTest {
             endpointList = listOf(
                 EndpointDto(
                     name = "VersionControl",
-                    url = "https://vc.example.com/"
+                    baseUrl = "https://vc.example.com/"
                 )
             )
         ),
