@@ -68,7 +68,7 @@ fun VCStatusDto?.getExceptionOrNull(): IllegalStateException? {
 fun GetApplicationColocationConfigResponseDto?.toColocationEndpoints(): List<ColocationEndpoint> {
     return this?.parameters?.endpointList?.mapNotNull { dto ->
         val name = dto.name
-        val url = dto.effectiveUrl
+        val url = dto.baseUrl
         if (!name.isNullOrBlank() && !url.isNullOrBlank()) {
             ColocationEndpoint(name = name, url = url)
         } else {

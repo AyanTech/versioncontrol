@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.ayantech"
-version = "1.0.0"
+version = "1.1.5"
 
 android {
     namespace = "ir.ayantech.versioncontrol"

@@ -29,8 +29,8 @@ class GetApplicationColocationConfigUseCaseTest {
             val response = GetApplicationColocationConfigResponseDto(
                 parameters = GetApplicationColocationConfigParametersDto(
                     endpointList = listOf(
-                        EndpointDto(name = "VersionControl", url = "https://vc.example.com/"),
-                        EndpointDto(name = "CoreApi", url = "https://core.example.com/")
+                        EndpointDto(name = "VersionControl", baseUrl = "https://vc.example.com/"),
+                        EndpointDto(name = "CoreApi", baseUrl = "https://core.example.com/")
                     )
                 ),
                 status = VCStatusDto("G00000", "Success")
@@ -73,7 +73,7 @@ class GetApplicationColocationConfigUseCaseTest {
         val response = GetApplicationColocationConfigResponseDto(
             parameters = GetApplicationColocationConfigParametersDto(
                 endpointList = listOf(
-                    EndpointDto(name = "VersionControl", url = "https://vc.example.com/")
+                    EndpointDto(name = "VersionControl", baseUrl = "https://vc.example.com/")
                 )
             ),
             status = VCStatusDto("G00000", "Success")
